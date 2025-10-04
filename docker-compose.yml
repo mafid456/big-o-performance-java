@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  frontend:
+    image: my-frontend:latest   # Pre-built frontend image (from your Dockerfile)
+    container_name: frontend
+    ports:
+      - "3000:80"               # Host port 3000 → container port 80
+    depends_on:
+      - backend
+    environment:
+      - REACT_APP_API_URL=http://backend:5000
+    networks:
+      - app-network
+
+  backend:
+    image: my-backend:latest    # Pre-built backend image
+    container_name: backend
+    ports:
+      - "5000:5000"             # Host port 5000 → container port 5000
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
